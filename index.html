@@ -24,7 +24,7 @@
 *{box-sizing:border-box}
 [hidden]{display:none!important}
 html,body{margin:0;background:#fff;color:var(--ink);font-family:var(--sans);-webkit-font-smoothing:antialiased}
-.bar{position:absolute;top:0;left:0;right:0;height:52px;display:flex;align-items:center;justify-content:space-between;padding:0 clamp(24px,6.8vw,110px);border-bottom:1px solid #ececf0;font-size:13px;color:var(--mute)}
+.bar{position:absolute;z-index:25;top:0;left:0;right:0;height:52px;display:flex;align-items:center;justify-content:space-between;padding:0 clamp(24px,6.8vw,110px);border-bottom:1px solid #ececf0;font-size:13px;color:var(--mute)}
 .crumb span{margin:0 .55em;color:#b5b7bd}.crumb b{font-weight:500;color:var(--ink)}
 .bar .right{display:flex;align-items:center;gap:1.6rem}.note{margin:0;color:var(--mute);text-decoration:underline;text-decoration-color:#CBCED4;text-underline-offset:3px;transition:color .2s,text-decoration-color .2s}.note:hover{color:var(--ink);text-decoration-color:var(--ink)}.note:focus-visible{outline:2px solid var(--hi);outline-offset:4px}
 .menu{position:relative;width:30px;height:20px;padding:0;border:0;background:none;cursor:pointer}
@@ -269,11 +269,11 @@ cSel.addEventListener('change',()=>{if(sel>=0)closeQ();highlight()});
 
 /* ===== COLOUR KNOBS: change the hex codes here and everything (hero dots, charts, exported cards) follows ===== */
 const PAL={
-  c1:'#ED8A00',   /* colour 1: highlight in the hero, Instant (Sankey), time dots, café dots */
+  c1:'#F48E00',   /* colour 1: highlight in the hero, Instant (Sankey), time dots, café dots */
   c2:'#CC02BE',   /* colour 2: compare in the hero, Office machine (Sankey), spend bar */
-  c3:'#4A90E2',   /* colour 3: Filter or drip at home (Sankey) */
-  c4:'#9B3CFF',   /* colour 4: Café on the way (Sankey) */
-  c5:'#5DE6CB',   /* colour 5: Home machine (Sankey) */
+  c3:'#1B4FC1',   /* colour 3: Filter or drip at home (Sankey) */
+  c4:'#7B35FC',   /* colour 4: Café on the way (Sankey) */
+  c5:'#1BDAB7',   /* colour 5: Home machine (Sankey) */
   grey:'#CBCED4', /* neutral grey in the charts */
   g1:'#A5A9B4',   /* time chart, 5 to 9 minutes (darkest grey) */
   g2:'#BFC1CA',   /* time chart, 10 to 14 minutes */
