@@ -26,7 +26,7 @@
 html,body{margin:0;background:#fff;color:var(--ink);font-family:var(--sans);-webkit-font-smoothing:antialiased}
 .bar{position:absolute;top:0;left:0;right:0;height:52px;display:flex;align-items:center;justify-content:space-between;padding:0 clamp(24px,6.8vw,110px);border-bottom:1px solid #ececf0;font-size:13px;color:var(--mute)}
 .crumb span{margin:0 .55em;color:#b5b7bd}.crumb b{font-weight:500;color:var(--ink)}
-.bar .right{display:flex;align-items:center;gap:1.6rem}.note{margin:0;color:var(--soft)}
+.bar .right{display:flex;align-items:center;gap:1.6rem}.note{margin:0;color:var(--mute);text-decoration:underline;text-decoration-color:#CBCED4;text-underline-offset:3px;transition:color .2s,text-decoration-color .2s}.note:hover{color:var(--ink);text-decoration-color:var(--ink)}.note:focus-visible{outline:2px solid var(--hi);outline-offset:4px}
 .menu{position:relative;width:30px;height:20px;padding:0;border:0;background:none;cursor:pointer}
 .menu::before,.menu::after{content:"";position:absolute;left:0;right:0;height:1.5px;background:var(--ink)}
 .menu::before{top:4px}.menu::after{top:14px}
@@ -82,7 +82,7 @@ body{overflow-x:hidden}
 .pill{display:inline-flex;align-items:center;justify-content:center;gap:.5rem;width:130px;height:35px;padding:0;border:1.5px solid #CBCED4;border-radius:999px;background:#fff;color:#CBCED4;font:inherit;font-size:15px;cursor:pointer;transition:color .2s,border-color .2s}
 .pill:hover,.pill[aria-expanded=true]{color:var(--ink);border-color:var(--ink)}
 .dl-top{position:absolute;top:var(--hero-pad-top);right:clamp(24px,6.8vw,110px);z-index:20}
-.stories{padding:40px 24px 180px;overflow-x:clip}
+.stories{padding:40px 24px 90px;overflow-x:clip}
 .story{max-width:780px;margin:0 auto;padding:110px 0 30px}
 .story h2{margin:0 0 .6em;font-family:var(--serif);font-weight:500;font-size:clamp(2rem,3.4vw,2.9rem);line-height:1.22}
 .story .ins{margin:0 0 1em;font-size:1.1rem;line-height:1.7;color:var(--mute)}
@@ -102,20 +102,21 @@ body{overflow-x:hidden}
 .tip{position:fixed;left:0;top:0;z-index:15;padding:10px 14px;background:rgba(255,255,255,.85);-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);border:1px solid #e1e1e6;box-shadow:0 10px 30px rgba(0,0,0,.07);font-size:15px;line-height:1.35;white-space:nowrap;opacity:0;pointer-events:none;transition:opacity .15s}
 .tip.on{opacity:1}.tip b{display:block;font-size:inherit;font-weight:600}
 .seg:focus-visible{outline:2px solid var(--ink);outline-offset:2px}
+.foot{width:min(780px,calc(100% - 48px));margin:0 auto;padding:22px 0 56px;border-top:1px solid #ececf0;font-size:13px;color:var(--soft)}
 @keyframes fade{from{opacity:0}to{opacity:1}}
 .card{position:fixed;left:0;top:0;z-index:10;width:min(272px,calc(100vw - 24px));padding:16px 20px 10px;background:rgba(255,255,255,.85);-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);border:1px solid #e1e1e6;box-shadow:0 10px 30px rgba(0,0,0,.07);font-size:14px;opacity:0;pointer-events:none;transition:opacity .15s}
 .card.on{opacity:1}
 .card h4{margin:0 0 6px;font-size:12px;font-weight:500;letter-spacing:.14em;text-transform:uppercase;color:#5a5d64}
 .row{display:flex;justify-content:space-between;gap:16px;padding:9px 0;border-top:1px solid #e6e6ea}
 .row b{font-weight:600}.row span{text-align:right}
-@media (max-width:860px){.hero{grid-template-columns:1fr;gap:2rem}.stagewrap{width:100%}.controls{grid-template-columns:1fr}.f-group{width:100%}.note{display:none}}
+@media (max-width:860px){.hero{grid-template-columns:1fr;gap:2rem}.stagewrap{width:100%}.controls{grid-template-columns:1fr}.f-group{width:100%}.crumb{display:none}.bar{justify-content:flex-end}}
 @media (prefers-reduced-motion:reduce){.dot,.dot i{transition:none}.lbl,.blk{animation:none}.quote,.quote.on{transition:none}}
 </style>
 </head>
 <body>
 <header class="bar">
   <nav class="crumb" aria-label="Breadcrumb">Studies<span>/</span><b>How people decide on their morning coffee</b></nav>
-  <div class="right"><p class="note">Concept with fictional data</p><button class="menu" aria-label="Menu"></button></div>
+  <div class="right"><a class="note" href="https://evycheung.github.io/insights-reveal-prototype/insights-reveal-case-study.pdf" target="_blank" rel="noopener">Read the case study</a><button class="menu" aria-label="Menu"></button></div>
 </header>
 <main class="hero">
   <div class="dl-top dd" id="dd-top"></div>
@@ -158,6 +159,7 @@ body{overflow-x:hidden}
     <div class="chart" id="c-spend"></div><div class="dl dd"></div>
   </section>
 </div>
+<footer class="foot">Concept built with fictional data</footer>
 <div class="card" id="card" role="tooltip"></div>
 <script>
 /* Compact copy of the 40-participant dataset (fictional). Each row: id, name, age, country, context, main reason, weekday source, weekend source, weekday minutes, quote. Numbers index into "f". */
@@ -269,9 +271,9 @@ cSel.addEventListener('change',()=>{if(sel>=0)closeQ();highlight()});
 const PAL={
   c1:'#ED8A00',   /* colour 1: highlight in the hero, Instant (Sankey), time dots, café dots */
   c2:'#CC02BE',   /* colour 2: compare in the hero, Office machine (Sankey), spend bar */
-  c3:'#1B4FC1',   /* colour 3: Filter or drip at home (Sankey) */
-  c4:'#7B35FC',   /* colour 4: Café on the way (Sankey) */
-  c5:'#1BDAB7',   /* colour 5: Home machine (Sankey) */
+  c3:'#4A90E2',   /* colour 3: Filter or drip at home (Sankey) */
+  c4:'#9B3CFF',   /* colour 4: Café on the way (Sankey) */
+  c5:'#5DE6CB',   /* colour 5: Home machine (Sankey) */
   grey:'#CBCED4', /* neutral grey in the charts */
   g1:'#A5A9B4',   /* time chart, 5 to 9 minutes (darkest grey) */
   g2:'#BFC1CA',   /* time chart, 10 to 14 minutes */
